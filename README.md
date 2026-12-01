@@ -2,6 +2,7 @@
 # DEMO VERSION (UJI COBA)
 
 [LetsToDo! – UI_UX Prototype.html](https://github.com/user-attachments/files/35668862/LetsToDo.UI_UX.Prototype.html)
+Login menggunakan akun dummy saja dan nikmati demo nya
 
 ### Rancangan Awal
 
