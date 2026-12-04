@@ -1,0 +1,17 @@
+# Tidak ikut ke GitHub
+README*
+Image/
+Images/
+images/
+
+# Folder besar dan file rahasia
+node_modules/
+vendor/
+.env
+*.log
+Thumbs.db
+
+# File percobaan
+test.php
+
+LetsToDo!*
