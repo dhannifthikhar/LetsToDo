@@ -6,6 +6,13 @@ Login menggunakan akun dummy saja dan nikmati demo nya
 
 ### Rancangan Awal
 
+### Tahap Pengembangan : 30%
+Di folder yang tersedia baru jadi sekitar 30% dengan menampilkan :
+1. Landing Page
+2. Login & Register Page
+3. Verify & Reset Password Page
+4. Dashboard Page
+
 ### Pengenalan
 LetsToDo! adalah aplikasi manajemen tugas berbasis web yang ringan dan interaktif untuk membantu pengguna merencanakan, melacak, dan menyelesaikan pekerjaan harian tanpa gangguan. Dengan tampilan yang bersih serta nuansa yang positif, LetsToDo! dirancang agar siapa saja bisa langsung mencatat dan mengatur prioritas aktivitas mereka dalam hitungan detik.
 
