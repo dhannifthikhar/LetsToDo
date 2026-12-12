@@ -70,7 +70,7 @@
     d.id = "welcome-dialog";
     d.setAttribute("aria-labelledby", "welcome-title");
     d.innerHTML = `
-      <img src="/Image/Icon_LetsToDo!-Without_Bg.png" alt="" class="welcome-icon">
+      <img src="../Image/Icon_LetsToDo!-Without_Bg.png" alt="" class="welcome-icon">
       <h2 id="welcome-title">Welcome to LetsToDo!</h2>
       <p>Take a quick 6-step tour to see where everything is. It takes about a minute.</p>
       <div class="dialog-actions">
