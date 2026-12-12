@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dahboard - LetsToDo!</title>
+    <title>Completed Tasks - LetsToDo!</title>
     <link
       rel="icon"
       type="image/x-icon"
@@ -15,7 +15,7 @@
     />
     <link rel="stylesheet" href="/Verse_1/CSS/style.css" />
 </head>
-<body class="dash">
+<body class="dash" data-page="completed_tasks">
 <div class="layout">
 
     <!--Sidebar-->
@@ -23,13 +23,13 @@
         <a href="dashboard.html"><img src="/Image/Logo LetsToDo!-Without Bg.png" alt="LetsToDo!" class="logo"></a>
         <nav aria-label="Main-menu">
             <ul class="menu">
-                <li><a href="dashboard.html" aria-current="page">Dashboard</a></li>
-                <li><a href="#">My Tasks</a></li>
-                <li><a href="#">Completed Tasks</a></li>
-                <li><a href="#">Settings</a></li>
-                <li><a href="#">Help</a></li>
-                <li><a href="#">Support Us</a></li>
-                <li><a href="#">Profile</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="my_tasks.html">My Tasks</a></li>
+                <li><a href="completed_tasks.html" aria-current="page">Completed Tasks</a></li>
+                <li><a href="settings.html">Settings</a></li>
+                <li><a href="help.html">Help</a></li>
+                <li><a href="support_us.html">Support Us</a></li>
+                <li><a href="profile.html">Profile</a></li>
             </ul>
         </nav>
         <div class="side-foot"><a href="login.html" class="link">Log out</a></div>
@@ -38,83 +38,17 @@
     <!--Right side-->
     <div class="main">
         <header class="topbar">
-            <h2>Dashboard</h2>
-            <button type="button" class="btn-btn-primary-btn-sm">New task</button>
-            <span class="avatar" aria-label="Your profile">A</span>
+            <h2>Completed Tasks</h2>
+            <button type="button" class="btn btn-primary btn-sm" id="new-tasks">New task</button>
+            <span class="avatar" id="avatar" aria-label="Your profile">U</span>
         </header>
 
-        <main class="content">
-            <h1 class="greeting">Good morning, Alex</h1>
-            <p class="greeting-sub">You have 4 active tasks, 1 overdue</p>
+        <main class="content" id="content">
 
-            <!--Summary-->
-            <section class="stats">
-                <div class="stat"><strong>4</strong><span>Active tasks</span></div>
-                <div class="stat"><strong>2</strong><span>Completed</span></div>
-                <div class="stat"><strong>1</strong><span>Due today</span></div>
-                <div class="stat-stat-alert"><strong>1</strong><span>Overdue</span></div>
-            </section>
-
-
-            <!--Deadline & Progress-->
-            <section class="cols">
-                <div class="panel">
-                    <h3>Nearest deadline</h3>
-                    <p class="task-title-big-title">Submit statistics assignment</p>
-                    <p class="meta">
-                        <span class="pill">Study</span>
-                        <span class="pill-pill-high">High</span>
-                        <span class="due">Due tomorrow</span>
-                    </p>
-                    <p class="muted">Reminder: 1 day before</p>
-                </div>
-
-                <div class="panel">
-                    <h3>Task progress</h3>
-                    <p class="percent">42%</p>
-                    <div class="bar"><i style="width: 42%"></i></div>
-                    <p class="muted">2 of 6 tasks completed</p>
-                </div>
-            </section>
-
-            <section class="cols">
-                <div class="panel">
-                    <h3 class="Categories">Categories</h3>
-                        <div class="cat-row"><span>Study</span><div class="bar"><i style="width: 50%"></i></div><span>2</span></div>
-                        <div class="cat-row"><span>Work</span><div class="bar"><i style="width: 25%"></i></div><span>1</span></div>
-                        <div class="cat-row"><span>Personal</span><div class="bar"><i style="width: 25%"></i></div><span>1</span></div>
-                        <div class="cat-row"><span>Health</span><div class="bar"><i style="width: 0%"></i></div><span>0</span></div>
-                </div>
-
-                <div class="panel">
-                    <h3>Coming up</h3>
-                    <ul class="task-list">
-                        <li>
-                            <input type="checkbox" aria-label="Mark as completed">
-                            <div>
-                                <p class="task-title">Test tasks 1</p>
-                                <p class="meta"><span class="pill">Work</span><span class="pill-pill-high">High</span><span class="due">Due Dec 4</span></p>
-                            </div>
-                        </li>
-                        <li>
-                            <input type="checkbox" aria-label="Mark as completed">
-                            <div>
-                                <p class="task-title">Test tasks 2</p>
-                                <p class="meta"><span class="pill">Study</span><span class="pill-pill-medium">Medium</span><span class="due">Due Dec 7</span></p>
-                            </div>
-                        </li>
-                        <li>
-                            <input type="checkbox" aria-label="Mark as completed">
-                            <div>
-                                <p class="task-title">Test tasks 3</p>
-                                <p class="meta"><span class="pill">Health</span><span class="pill-pill-high">Medium</span><span class="due">Overdue, Nov 30</span></p>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-            </section>
         </main>
-    </div>
-    
+        </div>
+            
+<script src="JS/app.js"></script>
+<script src="JS/tour.js"></script>
 </body>
 </html>
