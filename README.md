@@ -1,7 +1,6 @@
 
 # DEMO VERSION (UJI COBA)
-
-[LetsToDo! – UI_UX Prototype.html](https://github.com/user-attachments/files/35668862/LetsToDo.UI_UX.Prototype.html)
+https://letstodo-demo-v01.netlify.app (dicoba versi 0.1)
 Login menggunakan akun dummy saja dan nikmati demo nya
 
 ### Rancangan Awal
