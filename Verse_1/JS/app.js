@@ -218,6 +218,30 @@ function setError(input, message) {
   input.setAttribute("aria-invalid", message ? "true" : "false");
 }
 
+const MOTIVATION_QUOTES = [
+  "Small consistent steps beat occasional giant leaps.",
+  "Focus on the next task in front of you — momentum will follow.",
+  "Done is better than perfect. Keep moving forward.",
+  "Every completed task clears space for calm and clarity.",
+  "Start where you are, use what you have, finish what you can today.",
+  "Progress, no matter how small, is still progress."
+];
+
+let currentQuoteIndex = new Date().getDate() % MOTIVATION_QUOTES.length;
+
+function getMotivationContext(activeCount, completedCount, overdueCount) {
+  if (activeCount === 0 && completedCount > 0) {
+    return "All caught up! Great job finishing your tasks.";
+  }
+  if (overdueCount > 0) {
+    return `You have ${overdueCount} overdue task${overdueCount > 1 ? "s" : ""}. Tackle the smallest one first to build momentum.`;
+  }
+  if (completedCount >= 3) {
+    return `You've completed ${completedCount} tasks — keep that steady rhythm going!`;
+  }
+  return "Pick one priority task and give it your best focus today.";
+}
+
 /* ---------- 3. Isi tiap halaman ---------- */
 function pageDashboard() {
   const active = tasks.filter((t) => !t.done).sort(byDue);
@@ -234,6 +258,12 @@ function pageDashboard() {
   const sub = active.length
     ? `You have ${active.length} active task${active.length > 1 ? "s" : ""}${overdue ? `, ${overdue} overdue` : ""}.`
     : "You’re all caught up.";
+  const quote = MOTIVATION_QUOTES[currentQuoteIndex];
+  const motivationContext = getMotivationContext(
+    active.length,
+    completed.length,
+    overdue,
+  );
 
   const nextHtml = next
     ? `<p class="task-title big-title">${esc(next.title)}</p>
@@ -256,6 +286,16 @@ function pageDashboard() {
   return `
     <h1 class="greeting">${greet}, ${esc(settings.name)}</h1>
     <p class="greeting-sub">${sub}</p>
+    <section class="motivation-card" aria-label="Daily motivation">
+      <div class="motivation-body">
+        <span class="motivation-badge">Daily Motivation</span>
+        <p class="motivation-quote" id="motivation-quote">“${esc(quote)}”</p>
+        <p class="motivation-context">${esc(motivationContext)}</p>
+      </div>
+      <div class="motivation-action">
+        <button type="button" class="btn btn-outline sm" id="btn-motivation-refresh">New quote</button>
+      </div>
+    </section>
     <section class="stats" data-tour="overview">
       <div class="stat"><strong>${active.length}</strong><span>Active tasks</span></div>
       <div class="stat"><strong>${completed.length}</strong><span>Completed</span></div>
@@ -589,3 +629,23 @@ $("#new-tasks")?.addEventListener("click", () => openDialog());
 // Tombol "Replay Tour" dihubungkan di Tahap 5C
 
 render();
+
+
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("#btn-motivation-refresh");
+  if (!btn) return;
+  const quoteEl = $("#motivation-quote");
+  if (!quoteEl || MOTIVATION_QUOTES.length < 2) return;
+
+  let nextIdx = currentQuoteIndex;
+  while (nextIdx === currentQuoteIndex) {
+    nextIdx = Math.floor(Math.random() * MOTIVATION_QUOTES.length);
+  }
+  currentQuoteIndex = nextIdx;
+
+  quoteEl.classList.add("is-fading");
+  setTimeout(() => {
+    quoteEl.textContent = `“${MOTIVATION_QUOTES[currentQuoteIndex]}”`;
+    quoteEl.classList.remove("is-fading");
+  }, 150);
+});
