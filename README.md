@@ -1,6 +1,6 @@
 
 # DEMO VERSION (UJI COBA)
-https://letstodo-demo-v01.netlify.app (dicoba versi 0.1)
+https://letstodo-v01.vercel.app/ (dicoba versi 0.5)
 Login menggunakan akun dummy saja dan nikmati demo nya
 
 ### Rancangan Awal
