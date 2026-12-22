@@ -1,4 +1,5 @@
 const $ = (selector, root = document) => root.querySelector(selector);
+const { t, format, apply, language } = window.LetsI18n;
 
 /*----- Data dan penyimpanan ----- */
 const KEY_TASKS = "letstodo.tasks";
@@ -107,6 +108,7 @@ const defaultSettings = {
   email: "user@example.com",
   defaultReminder: "1 day before",
   emailReminders: true,
+  language: "en",
 };
 function loadSettings() {
   try {
@@ -151,7 +153,7 @@ function daysLeft(due) {
   return Math.round((target - today) / 86400000);
 }
 const formatDate = (due) =>
-  new Date(due + "T00:00").toLocaleDateString("en-US", {
+  new Date(due + "T00:00").toLocaleDateString(language === "id" ? "id-ID" : "en-US", {
     month: "short",
     day: "numeric",
   });
@@ -162,10 +164,10 @@ const nextId = () => Math.max(0, ...tasks.map((t) => t.id)) + 1;
 function dueText(t) {
   if (t.done) return "Completed";
   const n = daysLeft(t.due);
-  if (n < 0) return "Overdue, " + formatDate(t.due);
-  if (n === 0) return "Due today";
-  if (n === 1) return "Due tomorrow";
-  return "Due " + formatDate(t.due);
+  if (n < 0) return format("Overdue, {date}", { date: formatDate(t.due) });
+  if (n === 0) return window.LetsI18n.t("Due today");
+  if (n === 1) return window.LetsI18n.t("Due tomorrow");
+  return format("Due {date}", { date: formatDate(t.due) });
 }
 
 function pills(t) {
@@ -179,11 +181,11 @@ function pills(t) {
 function taskItem(t) {
   return `<li data-id="${t.id}">
     <input type="checkbox" data-action="toggle" ${t.done ? "checked" : ""}
-      aria-label="${t.done ? "Mark as not completed" : "Mark as completed"}: ${esc(t.title)}">
+      aria-label="${window.LetsI18n.t(t.done ? "Mark as not completed" : "Mark as completed")}: ${esc(t.title)}">
     <div>
-      <p class="task-title">${esc(t.title)}</p>
+      <p class="task-title" data-i18n-ignore>${esc(t.title)}</p>
       <p class="meta">${pills(t)}</p>
-      <div class="bar small" role="img" aria-label="Progress ${t.progress}%"><i style="width:${t.progress}%"></i></div>
+      <div class="bar small" role="img" aria-label="${format("Progress {percent}%", { percent: t.progress })}"><i style="width:${t.progress}%"></i></div>
     </div>
     <div class="row-actions">
       <button type="button" class="btn-ghost" data-action="edit">Edit</button>
@@ -194,11 +196,11 @@ function taskItem(t) {
 
 function toast(message, undo) {
   const box = $("#toast");
-  box.textContent = message;
+  box.textContent = t(message);
   if (undo) {
     const button = document.createElement("button");
     button.type = "button";
-    button.textContent = "Undo";
+    button.textContent = t("Undo");
     button.addEventListener("click", () => {
       undo();
       box.hidden = true;
@@ -214,32 +216,8 @@ function toast(message, undo) {
 
 function setError(input, message) {
   const box = $("#err-" + input.id);
-  if (box) box.textContent = message;
+  if (box) box.textContent = t(message);
   input.setAttribute("aria-invalid", message ? "true" : "false");
-}
-
-const MOTIVATION_QUOTES = [
-  "Small consistent steps beat occasional giant leaps.",
-  "Focus on the next task in front of you — momentum will follow.",
-  "Done is better than perfect. Keep moving forward.",
-  "Every completed task clears space for calm and clarity.",
-  "Start where you are, use what you have, finish what you can today.",
-  "Progress, no matter how small, is still progress."
-];
-
-let currentQuoteIndex = new Date().getDate() % MOTIVATION_QUOTES.length;
-
-function getMotivationContext(activeCount, completedCount, overdueCount) {
-  if (activeCount === 0 && completedCount > 0) {
-    return "All caught up! Great job finishing your tasks.";
-  }
-  if (overdueCount > 0) {
-    return `You have ${overdueCount} overdue task${overdueCount > 1 ? "s" : ""}. Tackle the smallest one first to build momentum.`;
-  }
-  if (completedCount >= 3) {
-    return `You've completed ${completedCount} tasks — keep that steady rhythm going!`;
-  }
-  return "Pick one priority task and give it your best focus today.";
 }
 
 /* ---------- 3. Isi tiap halaman ---------- */
@@ -255,20 +233,16 @@ function pageDashboard() {
   const hour = new Date().getHours();
   const greet =
     hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
-  const sub = active.length
-    ? `You have ${active.length} active task${active.length > 1 ? "s" : ""}${overdue ? `, ${overdue} overdue` : ""}.`
-    : "You’re all caught up.";
-  const quote = MOTIVATION_QUOTES[currentQuoteIndex];
-  const motivationContext = getMotivationContext(
-    active.length,
-    completed.length,
-    overdue,
-  );
+  const sub = !active.length ? t("You’re all caught up.") : overdue
+    ? format(active.length === 1 ? "You have 1 active task, {overdue} overdue." :
+      "You have {count} active tasks, {overdue} overdue.", { count: active.length, overdue })
+    : format(active.length === 1 ? "You have {count} active task." :
+      "You have {count} active tasks.", { count: active.length });
 
   const nextHtml = next
-    ? `<p class="task-title big-title">${esc(next.title)}</p>
+    ? `<p class="task-title big-title" data-i18n-ignore>${esc(next.title)}</p>
        <p class="meta">${pills(next)}</p>
-       <p class="muted">Reminder: ${esc(next.reminder)}</p>
+       <p class="muted" data-i18n-ignore>${t("Reminder")}: ${t(next.reminder)}</p>
        <p><button type="button" class="btn btn-outline btn-sm" data-action="edit" data-id="${next.id}">Edit task</button></p>`
     : '<p class="empty"><strong>No upcoming deadlines</strong>Create a task to get started.</p>';
 
@@ -284,36 +258,26 @@ function pageDashboard() {
     : '<p class="empty"><strong>Nothing planned</strong>Your next tasks will show up here.</p>';
 
   return `
-    <h1 class="greeting">${greet}, ${esc(settings.name)}</h1>
-    <p class="greeting-sub">${sub}</p>
-    <section class="motivation-card" aria-label="Daily motivation">
-      <div class="motivation-body">
-        <span class="motivation-badge">Daily Motivation</span>
-        <p class="motivation-quote" id="motivation-quote">“${esc(quote)}”</p>
-        <p class="motivation-context">${esc(motivationContext)}</p>
-      </div>
-      <div class="motivation-action">
-        <button type="button" class="btn btn-outline sm" id="btn-motivation-refresh">New quote</button>
-      </div>
-    </section>
+    <h1 class="greeting" data-i18n-ignore>${t(greet)}, ${esc(settings.name)}</h1>
+    <p class="greeting-sub" data-i18n-ignore>${sub}</p>
     <section class="stats" data-tour="overview">
       <div class="stat"><strong>${active.length}</strong><span>Active tasks</span></div>
       <div class="stat"><strong>${completed.length}</strong><span>Completed</span></div>
       <div class="stat"><strong>${dueToday}</strong><span>Due today</span></div>
       <div class="stat ${overdue ? "stat-alert" : ""}"><strong>${overdue}</strong><span>Overdue</span></div>
     </section>
-    <section class="cols">
+    <section class="cols dashboard-tasks">
+      <div class="panel"><h3>Coming up</h3>${comingHtml}</div>
       <div class="panel" data-tour="deadline"><h3>Nearest deadline</h3>${nextHtml}</div>
+    </section>
+    <section class="cols">
       <div class="panel" data-tour="progress">
         <h3>Task progress</h3>
         <p class="percent">${avg}%</p>
-        <div class="bar" role="img" aria-label="Overall progress ${avg}%"><i style="width:${avg}%"></i></div>
-        <p class="muted">${completed.length} of ${tasks.length} tasks completed</p>
+        <div class="bar" role="img" aria-label="${format("Overall progress {percent}%", { percent: avg })}"><i style="width:${avg}%"></i></div>
+        <p class="muted" data-i18n-ignore>${format("Completed {done} of {total} tasks", { done: completed.length, total: tasks.length })}</p>
       </div>
-    </section>
-    <section class="cols">
       <div class="panel" data-tour="categories"><h3>Categories</h3>${catRows}</div>
-      <div class="panel"><h3>Coming up</h3>${comingHtml}</div>
     </section>`;
 }
 
@@ -353,6 +317,13 @@ function pageSettings() {
     <p class="greeting-sub">Choose how LetsToDo! works for you.</p>
     <div class="panel narrow">
       <div class="setting">
+        <div><p class="task-title">Language</p><p class="muted tight">Choose your display language.</p></div>
+        <select class="select" data-setting="language" aria-label="Language">
+          <option value="en" ${language === "en" ? "selected" : ""}>English</option>
+          <option value="id" ${language === "id" ? "selected" : ""}>Bahasa Indonesia</option>
+        </select>
+      </div>
+      <div class="setting">
         <div><p class="task-title">Default reminder</p><p class="muted tight">Applied to new tasks.</p></div>
         <select class="select" data-setting="defaultReminder" aria-label="Default reminder">${options}</select>
       </div>
@@ -381,8 +352,8 @@ function pageProfile() {
       <div class="profile-head">
         <span class="avatar avatar-lg" aria-hidden="true">${esc(settings.name.charAt(0).toUpperCase() || "A")}</span>
         <div>
-          <p class="task-title big-title">${esc(settings.name)}</p>
-          <p class="muted tight">${esc(settings.email)}</p>
+          <p class="task-title big-title" data-i18n-ignore>${esc(settings.name)}</p>
+          <p class="muted tight" data-i18n-ignore>${esc(settings.email)}</p>
         </div>
       </div>
       <form id="profile-form" novalidate>
@@ -397,7 +368,7 @@ function pageProfile() {
         </div>
         <button type="submit" class="btn btn-primary btn-sm">Save changes</button>
       </form>
-      <p class="muted">${done} completed, ${active} active tasks.</p>
+      <p class="muted" data-i18n-ignore>${format("{done} completed, {active} active tasks.", { done, active })}</p>
     </div>`;
 }
 
@@ -433,11 +404,13 @@ function fillList() {
   list.innerHTML = items.length
     ? items.map(taskItem).join("")
     : `<li class="empty"><strong>${title}</strong>${hint}</li>`;
+  apply(list);
 }
 
 function render() {
   if (pages[pageName]) content.innerHTML = pages[pageName]();
   fillList();
+  apply(content);
   const avatar = $("#avatar");
   if (avatar) avatar.textContent = settings.name.charAt(0).toUpperCase() || "A";
 }
@@ -514,7 +487,7 @@ const dialog = $("#task-dialog");
 
 function openDialog(task) {
   editingId = task ? task.id : null;
-  $("#dialog-title").textContent = task ? "Edit task" : "New task";
+  $("#dialog-title").textContent = t(task ? "Edit task" : "New task");
   $("#task-title").value = task ? task.title : "";
   $("#task-category").value = task ? task.category : CATEGORIES[0];
   $("#task-priority").value = task ? task.priority : "Medium";
@@ -524,6 +497,7 @@ function openDialog(task) {
   $("#progress-value").textContent = (task ? task.progress : 0) + "%";
   setError($("#task-title"), "");
   setError($("#task-due"), "");
+  apply(dialog);
   dialog.showModal();
   $("#task-title").focus();
 }
@@ -605,6 +579,10 @@ content.addEventListener("change", (e) => {
     settings[el.dataset.setting] =
       el.type === "checkbox" ? el.checked : el.value;
     saveSettings();
+    if (el.dataset.setting === "language") {
+      window.location.reload();
+      return;
+    }
     toast("Saved.");
   }
 });
@@ -629,23 +607,3 @@ $("#new-tasks")?.addEventListener("click", () => openDialog());
 // Tombol "Replay Tour" dihubungkan di Tahap 5C
 
 render();
-
-
-document.addEventListener("click", (e) => {
-  const btn = e.target.closest("#btn-motivation-refresh");
-  if (!btn) return;
-  const quoteEl = $("#motivation-quote");
-  if (!quoteEl || MOTIVATION_QUOTES.length < 2) return;
-
-  let nextIdx = currentQuoteIndex;
-  while (nextIdx === currentQuoteIndex) {
-    nextIdx = Math.floor(Math.random() * MOTIVATION_QUOTES.length);
-  }
-  currentQuoteIndex = nextIdx;
-
-  quoteEl.classList.add("is-fading");
-  setTimeout(() => {
-    quoteEl.textContent = `“${MOTIVATION_QUOTES[currentQuoteIndex]}”`;
-    quoteEl.classList.remove("is-fading");
-  }, 150);
-});

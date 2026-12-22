@@ -33,7 +33,7 @@
       text: "Track how far along your tasks are, from 0 to 100%. Finished tasks count as complete.",
     },
     {
-      target: ".sidebar .menu",
+      target: "#menu-toggle",
       title: "Profile & Settings",
       text: "Find Settings, Help and Profile in this menu. Set a default reminder, update your name, or replay this tour anytime.",
     },
@@ -62,6 +62,9 @@
   let index = 0;
   let active = false;
   let ui = null;
+  let frame = 0;
+  let moving = false;
+  const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- 2. Layar sambutan ---------- */
   function buildWelcome() {
@@ -79,6 +82,7 @@
       </div>`;
     // Jika gambar tidak ditemukan, hilangkan saja agar tidak tampil rusak
     d.querySelector("img").addEventListener("error", (e) => e.target.remove());
+    window.LetsI18n.apply(d);
     d.querySelector('[data-welcome="start"]').addEventListener("click", () => {
       d.close();
       start();
@@ -103,7 +107,7 @@
   /* ---------- 3. Tour ---------- */
   function buildUI() {
     const root = document.createElement("div");
-    root.className = "tour";
+    root.className = "tour is-moving";
     root.innerHTML = `
       <div class="tour-block"></div>
       <div class="tour-spot"></div>
@@ -122,6 +126,7 @@
         </div>
       </div>`;
     document.body.append(root);
+    window.LetsI18n.apply(root);
 
     const q = (s) => root.querySelector(s);
     ui = {
@@ -158,43 +163,77 @@
   }
 
   function show(i) {
+    cancelAnimationFrame(frame);
     index = i;
     const s = steps[i];
     const el = document.querySelector(s.target);
     const last = i === steps.length - 1;
 
-    ui.step.textContent = `Step ${i + 1} of ${steps.length}`;
-    ui.title.textContent = s.title;
-    ui.text.textContent = s.text;
+    ui.step.textContent = window.LetsI18n.format("Step {current} of {total}", { current: i + 1, total: steps.length });
+    ui.title.textContent = window.LetsI18n.t(s.title);
+    ui.text.textContent = window.LetsI18n.t(s.text);
     ui.dots.innerHTML = steps
       .map((_, k) => `<i class="${k <= i ? "on" : ""}"></i>`)
       .join("");
     ui.back.style.display = i === 0 ? "none" : "";
     ui.skip.style.display = last ? "none" : "";
-    ui.next.textContent = last ? "Finish" : "Next";
+    ui.next.textContent = window.LetsI18n.t(last ? "Finish" : "Next");
 
-    el.scrollIntoView({ block: isMobile() ? "start" : "center" });
-    requestAnimationFrame(() => {
-      place();
-      ui.next.focus({ preventScroll: true });
+    ui.root.classList.add("is-moving");
+    const target = paddedRect(el);
+    const start = ui.root.classList.contains("is-positioned")
+      ? ui.spot.getBoundingClientRect() : target;
+    const startY = window.scrollY;
+    const availableHeight = isMobile() ? Math.max(120, innerHeight - ui.tip.offsetHeight - 32) : innerHeight;
+    const desiredY = startY + el.getBoundingClientRect().top -
+      Math.max(16, (availableHeight - el.getBoundingClientRect().height) / 2);
+    const maxY = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    const endY = Math.max(0, Math.min(maxY, desiredY));
+    const duration = Math.min(760, 460 + Math.abs(endY - startY) * 0.12);
+    const started = performance.now();
+    moving = true;
+    function animate(now) {
+      if (!active || !ui) return;
+      const progress = reducedMotion() ? 1 : Math.min(1, (now - started) / duration);
+      const eased = progress * progress * (3 - 2 * progress);
+      window.scrollTo(0, startY + (endY - startY) * eased);
+      const current = paddedRect(el);
+      const blend = (a, b) => a + (b - a) * eased;
+      paintSpot({
+        top: blend(start.top, current.top),
+        left: blend(start.left, current.left),
+        width: blend(start.width, current.width),
+        height: blend(start.height, current.height),
+      });
+      ui.root.classList.add("is-positioned");
+      if (progress < 1) {
+        frame = requestAnimationFrame(animate);
+      } else {
+        moving = false;
+        positionTip(el.getBoundingClientRect());
+        ui.root.classList.remove("is-moving");
+        ui.next.focus({ preventScroll: true });
+      }
+    }
+    frame = requestAnimationFrame(animate);
+  }
+
+  function paddedRect(el) {
+    const r = el.getBoundingClientRect();
+    const pad = 8;
+    return { top: r.top - pad, left: r.left - pad, width: r.width + pad * 2, height: r.height + pad * 2 };
+  }
+
+  function paintSpot(r) {
+    Object.assign(ui.spot.style, {
+      top: r.top + "px",
+      left: r.left + "px",
+      width: r.width + "px",
+      height: r.height + "px",
     });
   }
 
-  // Menaruh sorotan di atas elemen target dan tooltip di dekatnya
-  function place() {
-    if (!active) return;
-    const el = document.querySelector(steps[index].target);
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    const pad = 8;
-
-    Object.assign(ui.spot.style, {
-      top: r.top - pad + "px",
-      left: r.left - pad + "px",
-      width: r.width + pad * 2 + "px",
-      height: r.height + pad * 2 + "px",
-    });
-
+  function positionTip(r) {
     const tip = ui.tip;
     if (isMobile()) {
       // Di HP, tooltip menjadi panel di bawah layar (diatur CSS)
@@ -205,7 +244,7 @@
     const w = Math.min(340, innerWidth - 24);
     tip.style.width = w + "px";
     const h = tip.offsetHeight;
-    const gap = pad + 14;
+    const gap = 22;
     const clamp = (v, min, max) => Math.max(min, Math.min(v, max));
     let top, left;
 
@@ -226,11 +265,26 @@
     tip.style.left = left + "px";
   }
 
+  function place() {
+    if (!active || moving) return;
+    const el = document.querySelector(steps[index].target);
+    if (!el) return;
+    paintSpot(paddedRect(el));
+    positionTip(el.getBoundingClientRect());
+  }
+
   function end(finished) {
     active = false;
+    moving = false;
+    cancelAnimationFrame(frame);
     markDone();
-    ui.root.remove();
+    const root = ui.root;
     ui = null;
+    if (reducedMotion()) root.remove();
+    else {
+      root.classList.add("is-leaving");
+      setTimeout(() => root.remove(), 180);
+    }
     if (finished && typeof toast === "function") {
       toast("Tour completed. Replay it anytime from Help or Settings.");
     }
@@ -270,7 +324,15 @@
       }
     }
   });
-  window.addEventListener("resize", place);
+  window.addEventListener("resize", () => {
+    if (moving && ui) {
+      cancelAnimationFrame(frame);
+      moving = false;
+      ui.root.classList.remove("is-moving");
+      ui.next.focus({ preventScroll: true });
+    }
+    place();
+  });
   window.addEventListener("scroll", place, { passive: true });
 
   /* ---------- 5. Replay Tour (Settings dan Help) ---------- */

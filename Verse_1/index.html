@@ -14,57 +14,85 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="CSS/style.css" />
+    <link rel="stylesheet" href="CSS/interface.css" />
   </head>
   <body>
-    <!-- Landing Page -->
-    <header class="container-nav">
-      <img
-        src="../Image/Logo LetsToDo!-Without Bg.png"
-        alt="LetsToDo!"
-        class="logo"
-      />
-      <div class="nav-button">
-        <a href="login.html" class="btn btn-outline">Login</a>
-        <a href="register.html" class="btn btn-primary">Register</a>
+    <!-- LANDING -->
+    <div data-page="landing">
+      <div class="wrap">
+        <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html"><img src="assets/letstodo-logo.png" alt="LetsToDo!"></a>
+    <div class="header-actions">
+
+      <div class="menu-wrap">
+        <button class="menu-toggle" type="button" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu-panel">
+          <span class="burger-lines" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <nav class="menu-popover" id="menu-panel" aria-label="Navigation" inert>
+          <div class="menu-heading">Navigation</div>
+          <ul>
+            <li><a href="login.html"><span>Login</span></a></li>
+            <li><a href="register.html"><span>Register</span></a></li>
+
+          </ul>
+        </nav>
       </div>
-    </header>
-
-      <section class="container-hero">
-        <h1>Let's Make Every Day More Organized!</h1>
-        <p class="lead">
-          LetsToDo! helps you create tasks, set priorities, deadlines and
-          reminders, and see your progress in one place.
-        </p>
-        <div class="hero-button">
-          <a href="register.html" class="btn btn-primary">Register</a>
-          <a href="login.html" class="btn btn-outline">Login</a>
-        </div>
-        <p class="audience">
-          Made for students, university students, office workers, and adults.
-        </p>
-      </section>
-
-      <section class="container-features">
-        <div>
-          <h2>Organize by category and priority</h2>
-          <p>
-            Group tasks as Study, Work, Personal or Health, then mark what
-            matters most.
-          </p>
-        </div>
-        <div>
-          <h2>Never miss a deadline</h2>
-          <p>Set a due date and choose when you want to be reminded.</p>
-        </div>
-        <div>
-          <h2>See how far you’ve come</h2>
-          <p>Track progress on each task and review what you’ve completed.</p>
-        </div>
-      </section>
-    </main>
-
-    <footer class="container-footer">
-      <p>© 2026 LetsToDo!</p>
-    </footer>
-  </body>
+    </div>
+  </div>
+</header>
+        <section class="hero">
+          <div>
+            <h1>Let’s Make Every Day More Organized.</h1>
+            <p class="lead">
+              LetsToDo! helps you create tasks, set priorities, deadlines and
+              reminders, and see your progress in one place.
+            </p>
+            <div class="cta">
+              <a class="btn btn-outline" href="register.html">Register</a
+              ><a class="btn btn-primary" href="login.html">Login</a>
+            </div>
+            <small
+              >Made for students, university students, office workers, and
+              adults.</small
+            >
+          </div>
+          <div class="peek" aria-hidden="true">
+            <h3>Today <span>Illustration</span></h3>
+            <div class="r d">
+              <i></i><b>Submit statistics assignment</b><em>Done</em>
+            </div>
+            <div class="r">
+              <i></i>Prepare Monday meeting notes<em>High</em>
+            </div>
+            <div class="r"><i></i>Buy groceries<em>5:00 PM</em></div>
+            <div class="r"><i></i>Read two chapters<em>Medium</em></div>
+          </div>
+        </section>
+        <section class="feats">
+          <div>
+            <h3>Organize by category and priority</h3>
+            <p>
+              Group tasks as Study, Work, Personal or Health, then mark what
+              matters most.
+            </p>
+          </div>
+          <div>
+            <h3>Never miss a deadline</h3>
+            <p>Set a due date and choose when you want to be reminded.</p>
+          </div>
+          <div>
+            <h3>See how far you’ve come</h3>
+            <p>Track progress per task and check what you’ve completed.</p>
+          </div>
+        </section>
+        <footer class="foot">
+          <span>© 2026 LetsToDo!</span>
+      <p><span class="demo-badge">Demo Version 0.5</span></p>
+        </footer>
+      </div>
+    </div>
+  <script src="JS/i18n.js"></script>
+  <script src="JS/navigation.js"></script>
+</body>
 </html>

@@ -493,16 +493,8 @@ body.dash {
   border-radius: 14px;
   padding: 16px 18px;
   box-shadow: var(--shadow-sm);
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.2s ease;
 }
-.stat:hover {
-  border-color: #cfd8ea;
-  box-shadow: var(--shadow-md);
-  transform: translateY(-1px);
-}
+
 .stat strong {
   display: block;
   font-size: 30px;
@@ -1128,77 +1120,4 @@ a.avatar[aria-current="page"] {
   color: #8a5a00;
   font-size: 12px;
   font-weight: 700;
-}
-
-
-/* ---------- Motivation Card (Dashboard) ---------- */
-.motivation-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  background: linear-gradient(135deg, #ffffff 0%, #f1f6ff 100%);
-  border: 1px solid #d5e3ff;
-  border-left: 4px solid var(--blue);
-  border-radius: 14px;
-  padding: 18px 22px;
-  margin-bottom: 20px;
-  box-shadow: var(--shadow-sm);
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-.motivation-card:hover {
-  border-color: #b8d0ff;
-  box-shadow: var(--shadow-md);
-}
-.motivation-body {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-}
-.motivation-badge {
-  display: inline-flex;
-  align-items: center;
-  width: fit-content;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: #e6efff;
-  color: var(--blue-dark);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-.motivation-quote {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--navy);
-  line-height: 1.45;
-  transition: opacity 0.18s ease;
-}
-.motivation-quote.is-fading {
-  opacity: 0.35;
-}
-.motivation-context {
-  font-size: 13px;
-  color: var(--muted);
-}
-.motivation-action {
-  flex-shrink: 0;
-}
-
-@media (max-width: 640px) {
-  .motivation-card {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 16px;
-    gap: 14px;
-  }
-  .motivation-action {
-    width: 100%;
-  }
-  .motivation-action .btn {
-    width: 100%;
-  }
 }

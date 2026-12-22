@@ -14,20 +14,21 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="CSS/style.css" />
+    <link rel="stylesheet" href="CSS/interface.css" />
   </head>
   <body class="auth">
     <div class="auth-card">
       <a href="index.html"
         ><img
-          src="../Image/Icon_LetsToDo!-Without_Bg.png"
+          src="assets/letstodo-logo.png"
           alt="LetsToDo!"
           class="logo"
       /></a>
       <h1>Verify your email</h1>
       <p class="sub">
-        We sent a verification link to
-        <span class="mail" id="user-email">your@email.com</span>. Please check
-        your inbox and click the link to verify your email address.
+        <span>We sent a verification link to</span>
+        <span class="mail" id="user-email">your@email.com</span>.
+        <span>Please check your inbox and click the link to verify your email address.</span>
       </p>
 
       <p class="status" id="status">Waiting for verification...</p>
@@ -36,13 +37,15 @@
         <button type="button" class="btn btn-primary btn-full" id="resend">
           Resend verification
         </button>
-        <a href="login.html" class="btn-btn-outline-btn-full"
+        <a href="login.html" class="btn btn-outline btn-full"
           ><span class="hover-line">Back to login</span></a
         >
       </div>
 
       <p class="note">Can't find it? Check your spam folder.</p>
     </div>
-  <p><span class="demo-badge">Demo Version</span> 0.1</p>
-    </footer>
+  <p><span class="demo-badge">Demo Version 0.5</span></p>
+
+  <script src="JS/i18n.js"></script>
+</body>
 </html>
