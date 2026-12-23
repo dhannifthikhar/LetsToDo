@@ -21,26 +21,71 @@
     <div data-page="landing">
       <div class="wrap">
         <header class="site-header">
-  <div class="header-inner">
-    <a class="brand" href="index.html"><img src="assets/letstodo-logo.png" alt="LetsToDo!"></a>
-    <div class="header-actions">
+          <div class="header-inner">
+            <a class="brand" href="index.html"
+              ><img src="assets/letstodo-logo.png" alt="LetsToDo!"
+            /></a>
+            <div class="header-actions">
+              <div class="menu-wrap">
+                <button
+                  class="menu-toggle"
+                  type="button"
+                  id="menu-toggle"
+                  aria-label="Open menu"
+                  aria-expanded="false"
+                  aria-controls="menu-panel"
+                >
+                  <span class="burger-lines" aria-hidden="true"
+                    ><i></i><i></i><i></i
+                  ></span>
+                </button>
+                <nav
+                  class="menu-popover"
+                  id="menu-panel"
+                  aria-label="Navigation"
+                  inert
+                >
+                  <div class="menu-heading">Navigation</div>
+                  <ul>
+                    <a href="login.html">
+                      <span>
+                        <svg
+                          class="nav-icon"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          aria-hidden="true"
+                        >
+                          <!-- Path ikon Login -->
+                        </svg>
+                        Login
+                      </span>
+                    </a>
 
-      <div class="menu-wrap">
-        <button class="menu-toggle" type="button" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu-panel">
-          <span class="burger-lines" aria-hidden="true"><i></i><i></i><i></i></span>
-        </button>
-        <nav class="menu-popover" id="menu-panel" aria-label="Navigation" inert>
-          <div class="menu-heading">Navigation</div>
-          <ul>
-            <li><a href="login.html"><span>Login</span></a></li>
-            <li><a href="register.html"><span>Register</span></a></li>
-
-          </ul>
-        </nav>
-      </div>
-    </div>
-  </div>
-</header>
+                    <a class="btn btn-outline" href="register.html">
+                      <svg
+                        class="btn-icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <circle cx="9" cy="8" r="4" />
+                        <path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2" />
+                        <path d="M20 8v6m-3-3h6" />
+                      </svg>
+                      Register
+                    </a>
+                  </ul>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </header>
         <section class="hero">
           <div>
             <h1>Let’s Make Every Day More Organized.</h1>
@@ -58,7 +103,7 @@
             >
           </div>
           <div class="peek" aria-hidden="true">
-            <h3>Today <span>Illustration</span></h3>
+            <h3>Today</h3>
             <div class="r d">
               <i></i><b>Submit statistics assignment</b><em>Done</em>
             </div>
@@ -88,11 +133,11 @@
         </section>
         <footer class="foot">
           <span>© 2026 LetsToDo!</span>
-      <p><span class="demo-badge">Demo Version 0.5</span></p>
+          <p><span class="demo-badge">Demo Version 0.5</span></p>
         </footer>
       </div>
     </div>
-  <script src="JS/i18n.js"></script>
-  <script src="JS/navigation.js"></script>
-</body>
+    <script src="JS/i18n.js"></script>
+    <script src="JS/navigation.js"></script>
+  </body>
 </html>
