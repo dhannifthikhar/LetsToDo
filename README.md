@@ -1,12 +1,12 @@
 
 # DEMO VERSION (UJI COBA)
-https://letstodo-v01.vercel.app/ (dicoba versi 0.5)
+https://letstodo-demo-site-v01.vercel.app/ (dicoba versi 0.5)
 Login menggunakan akun dummy saja dan nikmati demo nya
 
 ### Rancangan Awal
 
-### Tahap Pengembangan : 30%
-Di folder yang tersedia baru jadi sekitar 30% dengan menampilkan :
+### Tahap Pengembangan : 40%
+Di folder yang tersedia baru jadi sekitar 40% dengan menampilkan :
 1. Landing Page
 2. Login & Register Page
 3. Verify & Reset Password Page
